@@ -1,0 +1,10 @@
+# Airflow
+logs/
+plugins/
+data/*.csv
+data/*.pkl
+data/*.txt
+__pycache__/
+.env
+venv/
+.DS_Store

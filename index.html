@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop: Pipeline ML con Airflow & Docker</title>
+    <meta name="description" content="Aprende a construir un pipeline de Machine Learning profesional con Airflow, Docker y Scikit-Learn.">
+    <link rel="stylesheet" href="index.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content animate-fade-in">
+                <span class="badge">Workshop 2026 • Inteligencia de Datos</span>
+                <h1>Pipeline ML Automatizado con Airflow</h1>
+                <p class="hero-p">Domina la orquestación de datos y el entrenamiento de modelos a escala utilizando Docker y Apache Airflow. Una guía completa de ingeniería de datos.</p>
+                <div class="hero-btns">
+                    <a href="#tutorial" class="btn btn-primary">Comenzar Tutorial</a>
+                    <a href="https://github.com/FeibertGuzman/pipeline-ml" target="_blank" class="btn btn-outline">Ver en GitHub</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="stack">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tecnologías del Taller</h2>
+                <p>Herramientas líderes en la industria para el despliegue y automatización de procesos de ML.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🐳</div>
+                    <h3>Docker Container</h3>
+                    <p>Virtualización completa del entorno Airflow para asegurar reproducibilidad en cualquier sistema operativo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌬️</div>
+                    <h3>Apache Airflow</h3>
+                    <p>Orquestación robusta mediante DAGs (Directed Acyclic Graphs) para programar y monitorear flujos de trabajo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Scikit-Learn</h3>
+                    <p>Implementación del dataset California Housing y modelos de regresión lineal escalables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" style="background: rgba(2, 6, 23, 0.5);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Arquitectura del Pipeline</h2>
+                <p>Flujo de datos automatizado desde la extracción hasta el entrenamiento.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3>01. Extracción</h3>
+                    <p>Descarga automática del dataset California Housing. Manejo de datos persistentes en volúmenes montados.</p>
+                </div>
+                <div class="card">
+                    <h3>02. Transformación</h3>
+                    <p>Limpieza de nulos, normalización con StandardScaler y serialización del preprocesador.</p>
+                </div>
+                <div class="card">
+                    <h3>03. Entrenamiento</h3>
+                    <p>División de datos, ajuste del modelo y exportación de métricas de rendimiento (R2, MAE).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tutorial">
+        <div class="container">
+            <div class="section-title">
+                <h2>Implementación Rápida</h2>
+                <p>Copia y ejecuta este bloque para iniciar tu infraestructura de inmediato.</p>
+            </div>
+            <div class="card" style="max-width: 800px; margin: 0 auto;">
+                <div class="code-container">
+                    # Crear entorno y lanzar contenedores<br>
+                    echo "AIRFLOW_UID=$(id -u)" > .env<br>
+                    docker-compose up -d<br>
+                    <br>
+                    # Acceso<br>
+                    # URL: http://localhost:8080<br>
+                    # User: airflow | Pass: airflow
+                </div>
+                <p style="margin-top: 2rem; text-align: center;">
+                    <a href="tutorial.md" class="btn btn-primary">Ver Tutorial Completo (.md)</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Workshop diseñado para el aprendizaje continuo en Ingeniería de Datos.</p>
+                <h4 style="margin-top: 2rem;">Creado por <span class="footer-credits">Feibert Alirio Guzmán Pérez</span></h4>
+                <p class="text-muted">Desarrollo Web & IA • 2026 • Marca Registrada</p>
+                <p style="margin-top: 1rem;">
+                    <a href="https://wa.me/3144814714" style="color: #25d366; text-decoration: none; font-weight: bold;">
+                        <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
