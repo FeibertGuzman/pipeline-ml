@@ -39,9 +39,16 @@ docker-compose up -d
 
 ### 4. Acceder a la plataforma
 - **Airflow UI**: [http://localhost:8080](http://localhost:8080)
+- **Prediction App**: [http://localhost:8000](http://localhost:8000)
 - **Usuario**: `airflow`
 - **Contraseña**: `airflow`
-- **Landing Page**: Abre `index.html` en tu navegador.
+- **Landing Page**: Abre `index.html` (Local) para ver la presentación del proyecto.
+
+## 🚀 Aplicación de Predicción (Nueva!)
+Hemos integrado una interfaz web premium construida con **FastAPI** y **Vanilla JS**. Esta aplicación:
+1. Lee el modelo entrenado y el escalador directamente desde la carpeta `./data`.
+2. Muestra las métricas del último entrenamiento.
+3. Permite ingresar datos de una vivienda y obtener una predicción de precio instantánea con animaciones fluidas.
 
 ## 📖 Tutorial Detallado
 Para una explicación técnica profunda sobre la creación del contenedor, el entorno virtual y la lógica del modelo, consulta el [TUTORIAL.md](./tutorial.md).

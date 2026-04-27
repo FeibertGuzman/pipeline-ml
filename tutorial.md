@@ -60,6 +60,21 @@ Tras la ejecución exitosa, en tu carpeta `data/` local verás:
 - `scaler.pkl`: El escalador para normalizar nuevos datos.
 - `metricas.txt`: El rendimiento del modelo (R2 Score y MAE).
 
+## 7. Despliegue de la Aplicación de Predicción 🌐
+Para cerrar el ciclo de vida del proyecto, hemos añadido una **Prediction App** que permite usar el modelo entrenado de forma interactiva.
+
+### Componentes de la App:
+- **Backend (FastAPI)**: Un servidor web ligero que expone endpoints para consultar métricas y realizar predicciones. Carga los archivos `.pkl` de la carpeta `data/` cada vez que se solicita una predicción.
+- **Frontend (Glassmorphic UI)**: Una interfaz moderna diseñada con HTML5, CSS3 y JavaScript. Utiliza efectos de desenfoque de fondo y gradientes para ofrecer una experiencia de usuario premium.
+
+### Cómo funciona:
+1.  **Carga de Métricas**: Al abrir la app, el navegador consulta el endpoint `/api/metrics` para mostrar qué tan preciso es el modelo actual.
+2.  **Formulario de Entrada**: El usuario ingresa las características de una vivienda (Ingreso medio, Edad de la casa, etc.).
+3.  **Procesamiento**: El backend recibe los datos, los normaliza usando el `scaler.pkl` guardado por Airflow y ejecuta la predicción con el `modelo.pkl`.
+4.  **Respuesta Visual**: El precio resultante se muestra con una animación fluida en pantalla.
+
+Puedes acceder a esta aplicación en: [http://localhost:8000](http://localhost:8000)
+
 ---
 > [!TIP]
 > Si deseas cambiar el dataset, puedes modificar la función `extraer_datos` en el DAG para usar `load_diabetes()` o cualquier otro dataset de sklearn.

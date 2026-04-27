@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>California Housing Predictor | ML Pipeline</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">🚀 <span>Pipeline ML</span></div>
+            <h1>California Housing Predictor</h1>
+            <p>Predicción de precios basada en modelos entrenados automáticamente con Airflow.</p>
+        </header>
+
+        <main>
+            <div class="glass-card main-card">
+                <div class="metrics-bar" id="metricsBar">
+                    <div class="metric-item">
+                        <span class="label">R2 Score</span>
+                        <span class="value" id="r2Value">--</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="label">MAE</span>
+                        <span class="value" id="maeValue">--</span>
+                    </div>
+                </div>
+
+                <form id="predictForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="MedInc">Ingreso Medio (MedInc)</label>
+                            <input type="number" id="MedInc" step="0.01" value="3.87" required>
+                            <small>En decenas de miles de dólares</small>
+                        </div>
+                        <div class="input-group">
+                            <label for="HouseAge">Edad de la Casa</label>
+                            <input type="number" id="HouseAge" value="28" required>
+                            <small>Años</small>
+                        </div>
+                        <div class="input-group">
+                            <label for="AveRooms">Promedio de Habitaciones</label>
+                            <input type="number" id="AveRooms" step="0.01" value="5.2" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="AveBedrms">Promedio de Recámaras</label>
+                            <input type="number" id="AveBedrms" step="0.01" value="1.1" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="Population">Población</label>
+                            <input type="number" id="Population" value="1425" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="AveOccup">Ocupación Promedio</label>
+                            <input type="number" id="AveOccup" step="0.01" value="3" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="Latitude">Latitud</label>
+                            <input type="number" id="Latitude" step="0.01" value="35.6" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="Longitude">Longitud</label>
+                            <input type="number" id="Longitude" step="0.01" value="-119.5" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-predict" id="btnPredict">
+                        <span>Calcular Predicción</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                </form>
+
+                <div class="result-area" id="resultArea">
+                    <h3>Precio Estimado</h3>
+                    <div class="price-display" id="priceDisplay">$0.00</div>
+                    <p id="unitInfo">Valor en cientos de miles de USD</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Pipeline ML Workshop | Powered by Airflow & Docker</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
